@@ -9,11 +9,6 @@
 		margin-block: 0;
 	}
 
-	/* Hide the standalone markdown logo; +page.svelte renders the animated/print logo */
-	p:has(> img[alt='Logo']) {
-		display: none;
-	}
-
 	h1,
 	p,
 	h2 {
@@ -170,11 +165,6 @@
 			margin-top: 1.25rem !important;
 			margin-bottom: 0 !important;
 			padding-bottom: 0 !important;
-		}
-
-		/* Reduce spacing to fit better with default margins */
-		h3 {
-			margin-top: var(--size-1);
 		}
 
 		img {
