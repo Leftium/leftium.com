@@ -1,9 +1,7 @@
 .resume {
 	h1,
 	h2,
-	dl,
-	dt,
-	dd,
+	h3,
 	ul,
 	li,
 	p {
@@ -11,19 +9,16 @@
 		margin-block: 0;
 	}
 
+	/* Hide the standalone markdown logo; +page.svelte renders the animated/print logo */
+	p:has(> img[alt='Logo']) {
+		display: none;
+	}
+
 	h1,
 	p,
 	h2 {
 		/* Title: name, web & email address, section headers: */
 		text-align: end;
-	}
-
-	dl {
-		/* Job title, date */
-		margin-top: var(--size-1);
-
-		/* Clear the floated logo. */
-		clear: left;
 	}
 
 	img,
@@ -52,8 +47,8 @@
 	}
 
 	/* Job title, date / Company, location */
-	dl dt,
-	dl dd {
+	h3,
+	h3 + p {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
@@ -65,6 +60,8 @@
 		font-weight: var(--font-weight-7);
 		font-size: var(--font-size-3);
 		line-height: var(--font-lineheight-1);
+		text-align: start;
+		text-wrap: wrap;
 
 		& em {
 			flex-grow: 1;
@@ -81,8 +78,13 @@
 		}
 	}
 
-	dl dt {
+	h3 {
 		/* Job title, date */
+		margin-top: var(--size-1);
+
+		/* Clear the floated logo. */
+		clear: left;
+
 		color: var(--stone-0);
 		background: linear-gradient(
 			120deg,
@@ -96,7 +98,7 @@
 		);
 	}
 
-	dl dd {
+	h3 + p {
 		/* Company, location */
 		font-size: var(--font-size-1);
 	}
@@ -124,7 +126,7 @@
 			color: var(--stone-5);
 		}
 
-		dl dt {
+		h3 {
 			/* background-color: var(--stone-10); */
 			& em {
 				color: var(--stone-7);
@@ -144,7 +146,7 @@
 			color: var(--stone-5);
 		}
 
-		dl dt {
+		h3 {
 			/* background-color: var(--stone-10); */
 			& em {
 				color: var(--stone-7);
@@ -171,7 +173,7 @@
 		}
 
 		/* Reduce spacing to fit better with default margins */
-		dl {
+		h3 {
 			margin-top: var(--size-1);
 		}
 
