@@ -2,28 +2,18 @@
 	import 'open-props/style'
 	import '#lib/resume.css'
 
-	import markdownit from 'markdown-it'
-	import markdownitDeflist from 'markdown-it-deflist'
 	import { LeftiumLogo } from '@leftium/logo'
 	import { page } from '$app/state'
 	import { fly } from 'svelte/transition'
 	import { dev } from '$app/env'
 
+	import Resume from './resume.md'
 	import resume from './resume.md?raw'
-	const md = markdownit({
-		linkify: true,
-	}).use(markdownitDeflist)
-
-	// Preprocess resume - always remove the image line since we handle logo in Svelte
-	const resumeHtml = md.render(
-		resume.replace('John Kim', 'John&nbsp;Kim').split('\n').slice(1).join('\n'),
-	)
 
 	// Reactive format based on URL params
 	const format = $derived(page.url.searchParams.has('text') ? 'text' : 'html')
 </script>
 
-<!-- eslint-disable svelte/no-at-html-tags -- developer-authored markdown, not user input -->
 <svelte:head>
 	<title>John-Kim Murphy | Resume</title>
 </svelte:head>
@@ -38,7 +28,8 @@
 		target?: string
 		active?: boolean
 		ariaCurrent?: 'page'
-		html: string
+		label: string
+		external?: boolean
 	}>,
 )}
 	<div class="switch-container {variant}" {role} aria-label={ariaLabel} data-active={dataActive}>
@@ -51,7 +42,9 @@
 				class:active={link.active}
 				aria-current={link.ariaCurrent}
 			>
-				{@html link.html}
+				{link.label}{#if link.external}<span class="external-icon" aria-label="opens in new window">
+						↗
+					</span>{/if}
 			</a>
 		{/each}
 	</div>
@@ -63,13 +56,13 @@
 			href: '/resume',
 			active: format === 'html',
 			ariaCurrent: format === 'html' ? 'page' : undefined,
-			html: 'HTML',
+			label: 'HTML',
 		},
 		{
 			href: '/resume?text',
 			active: format === 'text',
 			ariaCurrent: format === 'text' ? 'page' : undefined,
-			html: 'Text',
+			label: 'Text',
 		},
 	])}
 
@@ -78,7 +71,8 @@
 			href: '/John-Kim-Murphy-Resume.pdf',
 			target: '_blank',
 			active: true,
-			html: 'PDF <span class="external-icon" aria-label="opens in new window">↗</span>',
+			label: 'PDF',
+			external: true,
 		},
 	])}
 </accent-box>
@@ -89,7 +83,7 @@
 			<LeftiumLogo class="logo screen-only" animated={!dev} boundingBox="square" size="6rem" />
 			<img class="logo print-only" src="/le.svg" alt="Logo" />
 
-			{@html resumeHtml}
+			<Resume />
 		</div>
 	{:else}
 		<div class="resume-container" transition:fly={{ x: -77 }}>
