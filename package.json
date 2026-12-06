@@ -46,7 +46,8 @@
 		"vite": "^8.4.1",
 		"vite-plugin-devtools-json": "^1.1.2",
 		"vitest": "^4.1.12",
-		"web-sentinel": "^0.1.5"
+		"web-sentinel": "^0.1.5",
+		"wrangler": "^4.171.0"
 	},
 	"packageManager": "pnpm@11.3.0",
 	"dependencies": {
